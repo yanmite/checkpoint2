@@ -1,0 +1,38 @@
+BEGIN
+
+  // Step 1: Initialize counters
+  SET counte1 = 0  // Counter for total number of characters
+  SET counte2 = 0  // Counter for number of words
+  SET counte3 = 0  // Counter for number of vowels
+
+  SET in_word = FALSE  // Flag to track when a new word starts
+
+  PROMPT user to enter a sentence ending with a point
+  READ sentence
+
+  FOR each character in sentence DO
+
+    // Count every character
+    counte1 = counte1 + 1
+
+    // Check if character is a vowel (case-insensitive)
+    IF character is 'a' OR 'e' OR 'i' OR 'o' OR 'u' OR
+       character is 'A' OR 'E' OR 'I' OR 'O' OR 'U' THEN
+       counte3 = counte3 + 1
+    ENDIF
+
+    // Count words based on space and word boundaries
+    IF character is not a space AND in_word is FALSE THEN
+       counte2 = counte2 + 1
+       SET in_word = TRUE
+    ELSE IF character is a space THEN
+       SET in_word = FALSE
+    ENDIF
+
+  END FOR
+
+  DISPLAY "Length of sentence (characters):", counte1
+  DISPLAY "Number of words:", counte2
+  DISPLAY "Number of vowels:", counte3
+
+END
