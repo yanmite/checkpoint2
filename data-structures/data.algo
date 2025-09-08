@@ -1,0 +1,99 @@
+START
+
+SET set1 = [3, 1, 7, 9]
+SET set2 = [2, 4, 1, 9, 3]
+SET sum = 0
+
+// Step 1: Traverse set1 and add elements not in set2
+FOR each element in set1:
+    IF element NOT in set2:
+        sum = sum + element
+
+// Step 2: Traverse set2 and add elements not in set1
+FOR each element in set2:
+    IF element NOT in set1:
+        sum = sum + element
+
+PRINT "Sum of distinct elements: " + sum
+
+END
+
+ALGORITHM SumDistinctElements
+    INPUT set1[], size1
+    INPUT set2[], size2
+    SET sum = 0
+
+    // Step 1: Add elements from set1 not in set2
+    FOR i FROM 0 TO size1 - 1 DO
+        SET found = FALSE
+        FOR j FROM 0 TO size2 - 1 DO
+            IF set1[i] == set2[j] THEN
+                SET found = TRUE
+                BREAK
+            END IF
+        END FOR
+        IF found == FALSE THEN
+            sum = sum + set1[i]
+        END IF
+    END FOR
+
+    // Step 2: Add elements from set2 not in set1
+    FOR i FROM 0 TO size2 - 1 DO
+        SET found = FALSE
+        FOR j FROM 0 TO size1 - 1 DO
+            IF set2[i] == set1[j] THEN
+                SET found = TRUE
+                BREAK
+            END IF
+        END FOR
+        IF found == FALSE THEN
+            sum = sum + set2[i]
+        END IF
+    END FOR
+
+    PRINT "Sum of distinct elements: ", sum
+END ALGORITHM
+
+PROCEDURE dot_product(v1[], v2[], n, ps)
+    SET ps = 0
+    FOR i FROM 0 TO n - 1 DO
+        ps = ps + (v1[i] * v2[i])
+    END FOR
+END PROCEDURE
+
+ALGORITHM CheckOrthogonality_Procedure
+    INPUT number_of_pairs
+    FOR k FROM 1 TO number_of_pairs DO
+        INPUT vector v1[k] of size n
+        INPUT vector v2[k] of size n
+        DECLARE ps
+        CALL dot_product(v1[k], v2[k], n, ps)
+        IF ps == 0 THEN
+            PRINT "Vectors", k, "are orthogonal"
+        ELSE
+            PRINT "Vectors", k, "are not orthogonal"
+        END IF
+    END FOR
+END ALGORITHM
+
+FUNCTION dot_product(v1[], v2[], n)
+    SET result = 0
+    FOR i FROM 0 TO n - 1 DO
+        result = result + (v1[i] * v2[i])
+    END FOR
+    RETURN result
+END FUNCTION
+
+ALGORITHM CheckOrthogonality_Function
+    INPUT number_of_pairs
+    FOR k FROM 1 TO number_of_pairs DO
+        INPUT vector v1[k] of size n
+        INPUT vector v2[k] of size n
+        SET ps = dot_product(v1[k], v2[k], n)
+        IF ps == 0 THEN
+            PRINT "Vectors", k, "are orthogonal"
+        ELSE
+            PRINT "Vectors", k, "are not orthogonal"
+        END IF
+    END FOR
+END ALGORITHM
